@@ -52,8 +52,9 @@ Explicitly sending the message length allows to parse it much more easily. It do
 * USER_PW - send password
 
 
-#### Client protocol statemachine
-https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
+#### Client protocol state machine
+This is written from the view of the client. 
+![Protocol state machine](http://kodu.ut.ee/~raulmreb/statechart_client.png)
 
 ## GUI design
 In terms of UI we went for as simple of a UI as we could. We were considering adding different lock backgrounds for different users (which could be done fairly easily), but sadly we ran out of time. We kept in mind that during the initial homework announcement it was said that just plain-ascii-as-simple-as-possible kind of solution would be fine.

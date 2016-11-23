@@ -68,6 +68,16 @@ A ClientHandler is a thread that manages the interaction between the client and 
 
 ![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
 ## Testing strategy
+Since the development time and testing time both are limited, the main goal of the testing is to validate that desired functionality works on most of the time. This means that we don't plan to test all edge cases. Also, the main focus will be on system testing by simulating real users. We don't plan any unit tests. Also, testing assumes that basic things work atleast generally - no testcase for "server starts".
+
+The functionality to test by descending priority is as follows:
+Basic functionality of multiple users modifying the file works. All keypresses are registered, saved in server and updated on other clients screens.
+
+1. Locking and unlocking of rows works as intended. If one client starts writing, the row is locked and others cannot access it. Unlocking also updates the non-author connected clients. Row adding/removing works.
+1. File content can be retrieved after disconnection. 
+1. Server can handle sudden client disconnections. Also that it can handle Ctrl+C. No file content should be lost and be recovered if server is started again.
+1. Authorisation and user rights work properly. Only clients who have been added by file owner should access the file.
+1. Server can handle a large number of concurrent client and modifications simultaneously.
 
 ## Testing results
 

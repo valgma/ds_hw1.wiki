@@ -58,7 +58,7 @@ https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
 ## GUI design
 
 ## Code design
-
+![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
 ## Testing strategy
 
 ## Testing results

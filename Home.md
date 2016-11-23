@@ -16,9 +16,11 @@ We agreed to implement the following functionality
 * Any number of clients can be connected at any time. Clients see current state of the file and can modify it real time.
 * Each modification to the open file is saved also in server so that collaborators would see the most recent version when connecting. Saving happens automatically.
 * Server manages a list of files that can be edited. When connecting, client receives a list of existing files.
-* Each file is protected with password that is set at file creation time. Client cannot see/modify file if he enters incorrect password for that file.
+* Clients can create new files by ticking the appropriate box and typing the requested file name in the appropriate field.
+* Each file has an owner that is set at file creation time. The owner is identified by a username/password combination.
+* Only the file owner and authorized edits can access the file. The author can add or remove editors interactively while editing. Editors are identified by a username/password combination. Online editors who lose their editing privilege are kicked out.
 * Client can create new files. Password he can distribute to desired collaborators himself by other means.
-* Only single version of file is correct, if somebody tries to modify some part that's being modified by somebody else, it shouldn't be allowed.
+* Only a single version of file is correct, if somebody tries to modify some part that's being modified by somebody else, it shouldn't be allowed.
 
 ### Design decisions
 * We chose regular client/server approach. Server keeps all the files and allows clients to connect to the files (if they know password) and modify them online only. Clients can add new files. Server manages all updates to the file and also ensures that conflicts are handled.

@@ -38,14 +38,14 @@ Explicitly sending the message length allows to parse it much more easily. It do
 * RSP_OK - OK
 * INIT_TXT - sends the entire file content from server (filename has already been specified)
 * INS_CHAR - sends the coordinates and char to insert, special handling for 'enter' and 'backspace/delete'
-* BLOCK_LINE - sends the row number thats not allowed to be modified by client
-* UNBLOCK_LINE - sends row number that can now be modified again, it was previously locked
-* GET_LINE - sends line nr and it's content from server, overwrites the local client copy on that line
-* FILE_LIST - ask/send list of existing files on the server
-* FILE_ENTRY - send file name to be created by server
+* BLOCK_LINE - sends the row number that's not allowed to be modified by the client
+* UNBLOCK_LINE - sends the row number that can now be modified again - it was previously locked
+* GET_LINE - sends the line nr and its content from server, overwrites the local client copy on that line
+* FILE_LIST - send the number of FILE_ENTRY's that follow it.
+* FILE_ENTRY - send a file name to be listed in the client's available options
 * TERM_CONNECTION - termination message to client
 * FILE_OWNER - indicates that client is file owner
-* FILE_EDITOR - indicates that client can modify file, but is not owner
+* FILE_EDITOR - indicates that client can modify file, but is not the owner
 * FILE_NOAUTH - indicates that client cannot see/modify file
 * USER_FILENAME - sends filename
 * USER_NAME - sends username

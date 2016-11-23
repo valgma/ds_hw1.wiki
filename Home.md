@@ -56,6 +56,7 @@ Explicitly sending the message length allows to parse it much more easily. It do
 https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
 
 ## GUI design
+In terms of UI we went for as simple of a UI as we could. We were considering adding different lock backgrounds for different users (which could be done fairly easily), but sadly we ran out of time.
 ![UI mockup](http://kodu.ut.ee/~raulmreb/UI.png)
 ## Code design
 Here our main components are Clienthandler, Wordsmith and Filemanager. The server itself does very little - it just spins up the different threads.   

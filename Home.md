@@ -11,7 +11,7 @@ https://github.com/valgma/ds_hw1
 ## Modelling and design
 ### Functionality
 We agreed to implement the following functionality
-* Support simple ASCII tekst editor using [`tkinter.text`](http://effbot.org/tkinterbook/text.htm) widget. It supports basic insertion/deletion of symbols and also key bindings - we can easily get information when some key was pressed. No fancy editor option - only keyboard input.
+* Support simple ASCII text editor using [`tkinter.text`](http://effbot.org/tkinterbook/text.htm) widget. It supports basic insertion/deletion of symbols and also key bindings - we can easily get information when some key was pressed. No fancy editor option - only keyboard input.
 * Support only single character insertion/deletion. It is easier to handle and more robust. Functionality is reduced very little and if desired, multi-character insertion/deletion can be added using the same protocol.
 * Any number of clients can be connected at any time. Clients see current state of the file and can modify it real time.
 * Each modification to the open file is saved also in server so that collaborators would see the most recent version when connecting. Saving happens automatically.
@@ -21,6 +21,7 @@ We agreed to implement the following functionality
 * Only the file owner and authorized edits can access the file. The author can add or remove editors interactively while editing. Editors are identified by a username/password combination. Online editors who lose their editing privilege are kicked out.
 * Client can create new files. Password he can distribute to desired collaborators himself by other means.
 * Only a single version of file is correct, if somebody tries to modify some part that's being modified by somebody else, it shouldn't be allowed.
+* The authorization list also has tenacity.
 
 ### Design decisions
 * We chose regular client/server approach. Server keeps all the files and allows clients to connect to the files (if they know password) and modify them online only. Clients can add new files. Server manages all updates to the file and also ensures that conflicts are handled.

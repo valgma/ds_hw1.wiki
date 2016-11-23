@@ -9,6 +9,20 @@ https://github.com/valgma/ds_hw1
 * Hiie Vill
 
 ## Modelling and design
+### Functionality
+We agreed to implement the following functionality
+* Support simple ASCII tekst editor using [`tkinter.text`](http://effbot.org/tkinterbook/text.htm) widget. It supports basic insertion/deletion of symbols and also key bindings - we can easily get information when some key was pressed. No fancy editor option - only keyboard input.
+* Support only single character insertion/deletion. It is easier to handle and more robust. Functionality is reduced very little and if desired, multi-character insertion/deletion can be added using the same protocol.
+* Any number of clients can be connected at any time. Clients see current state of the file and can modify it real time.
+* Each modification to the open file is saved also in server so that collaborators would see the most recent version when connecting. Saving happens automatically.
+* Server manages a list of files that can be edited. When connecting, client receives a list of existing files.
+* Each file is protected with password that is set at file creation time. Client cannot see/modify file if he enters incorrect password for that file.
+* Client can create new files. Password he can distribute to desired collaborators himself by other means.
+* Only single version of file is correct, if somebody tries to modify some part that's being modified by somebody else, it shouldn't be allowed.
+
+### Design decisions
+* We chose regular client/server approach. Server keeps all the files and allows clients to connect to the files (if they know password). Clients can add new files. Server manages all updates to the file and also ensures that conflicts are handled.
+* bb
 
 ## Network architecture and protocol
 ### Protocol
@@ -35,6 +49,8 @@ Explicitly sending the message length allows to parse it much more easily. It do
 https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
 
 ## GUI design
+
+## Code design
 
 ## Testing strategy
 

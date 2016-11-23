@@ -29,6 +29,7 @@ Explicitly sending the message length allows to parse it much more easily. It do
 * FILE_LIST - ask/send list of existing files on the server
 * FILE_ENTRY - send file name to be created by server
 * TERM_CONNECTION - termination message to client
+* RSP_OK - OK
 
 
 ## GUI design

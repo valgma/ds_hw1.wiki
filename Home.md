@@ -58,6 +58,9 @@ https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
 ## GUI design
 
 ## Code design
+Here our main components are Clienthandler, Wordsmith and Filemanager. The server itself does very little - it just spins up the different threads. The Filemanager is a singleton which manages the loading and storing of text files in addition to handling the permissions of each file. The Filemanager spins up a Wordsmith for each file. The Wordsmith contains the file's contents in memory and is mainly responsible for managing the changes that the clients make. The Wordsmith keeps a list of all Clienthandlers which are connected to that particular file. Whenever a change is made, the Wordsmith is the place where it is first handled and then propagated. A LineLockHolder is a thread, which sleeps for a fixed amount of time until it releases the lock of a given line. Once it releases it, it also notifies all those who are subscribed to that file of its release. It can be poked to extend the time it sleeps (in case someone continually changes a line). A ClientHandler is a thread that manages the interaction between the client and the server - it handles the initialization of the session and it receives updates from the client.  
+ 
+
 ![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
 ## Testing strategy
 

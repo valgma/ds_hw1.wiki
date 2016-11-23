@@ -30,7 +30,7 @@ We agreed to implement the following functionality
 ### Protocol
 We are using TCP. Both the client and server follow the same message structure. 
 #### Message structure
-    MSG_LEN | IDENTIFIER | ROW_NR | COL_NR | CONTENT
+    MSG_LEN | IDENTIFIER | ROW_NR | COL_NR | PAYLOAD
 First, each message starts with fixed length (32) block that determines the length of the rest of the message. Then comes the message type (length 1). As we are mostly modifying some text coordinates that have both row and column attributes, we also include those fixed length fields in each message. Finally comes the rest of the message - it can be the letter to insert, updated line content, the entire initial text etc. All numbers are sent as strings with padded '0'-s in the left.<br/>
 Explicitly sending the message length allows to parse it much more easily. It does create some overhead though, but currently we focused more on clearness than performance.
 

@@ -21,8 +21,8 @@ We agreed to implement the following functionality
 * Only single version of file is correct, if somebody tries to modify some part that's being modified by somebody else, it shouldn't be allowed.
 
 ### Design decisions
-* We chose regular client/server approach. Server keeps all the files and allows clients to connect to the files (if they know password). Clients can add new files. Server manages all updates to the file and also ensures that conflicts are handled.
-* bb
+* We chose regular client/server approach. Server keeps all the files and allows clients to connect to the files (if they know password) and modify them online only. Clients can add new files. Server manages all updates to the file and also ensures that conflicts are handled.
+* To ensure that edits are not conflicting, we chose to lock the row that is being edited. Once there's some modification for the line, it is locked and only the original author can change it during the lockdown - edits by any other collaborator for that line are discarded. Once some time has passed since the author has last made a modification, the lock is released and other can again modify it. Once lock is released, server updates all clients with current version (in case there's been some local modifications). This approach allows for several collaborators to modify text at the same time at different document locations - which is very often the regular use case - but still maintain the integrity.
 
 ## Network architecture and protocol
 ### Protocol

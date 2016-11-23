@@ -56,7 +56,7 @@ Explicitly sending the message length allows to parse it much more easily. It do
 https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
 
 ## GUI design
-
+![UI mockup](http://kodu.ut.ee/~raulmreb/UI.png)
 ## Code design
 Here our main components are Clienthandler, Wordsmith and Filemanager. The server itself does very little - it just spins up the different threads.   
 The Filemanager is a singleton which manages the loading and storing of text files in addition to handling the permissions of each file. The Filemanager spins up a Wordsmith for each file.   

@@ -32,7 +32,7 @@ Explicitly sending the message length allows to parse it much more easily. It do
 * RSP_OK - OK
 
 #### Client protocol statemachine
-![Client protocol states](https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8)
+https://drive.google.com/open?id=0BxVV26ICr9gYN09sVVhpTDR4bW8
 
 ## GUI design
 

@@ -73,7 +73,7 @@ Since the development time and testing time both are limited, the main goal of t
 
 The functionality to test by descending priority is as follows:
 
-1. Basic functionality of multiple users modifying the file works. All keypresses are registered, saved in server and updated on other clients screens.
+1. Basic functionality of multiple users modifying the file works. All keypresses are registered, saved in server and updated on other clients screens. As our locking strategy is based on locking lines, it's important that new  lines and line merging is done properly.
 1. Locking and unlocking of rows works as intended. If one client starts writing, the row is locked and others cannot access it. Unlocking also updates the non-author connected clients. Row adding/removing works.
 1. File content can be retrieved after disconnection. 
 1. Authorisation and user rights work properly. Only clients who have been added by file owner should access the file.

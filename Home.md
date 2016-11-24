@@ -78,6 +78,19 @@ The general flow from the server side is as follows:
 * If the client was not authorized, the ClientHandler closes the connection. 
 * If the client was authorized, it will request the contents of the file. The ClientHandler will retrieve the file contents from the Wordsmith and send it to the client. Then the ClientHandler thread falls into a listening/serving loop.
 
+In the case of INS_CHAR from client:
+* The ClientHandler notifies the Wordsmith that the client wants to insert such a character. The Wordsmith checks if the client has privileges for such a line (it might be locked). If the line is unlocked, it will grab the lock and create a new LineLockHolder for that lock with the ClientHandler set as the author - all requests to change that line from that ClientHandler will be approved and will extend the duration of the lock, others will be discarded. A BLOCK_LINE message is sent to all other clients connected to that ClientHandler along with the INS_CHAR that the client sent. Once the LineLockHolder expires and the line is unlocked, the LineLockHolder thread will send unblock messages to all other clients connected to that ClientHandler.
+
+In the case of REM_USER from client:
+* The ClientHandler checks if the client has permissions to do this action.
+* The ClientHandler notifies the Wordsmith that such a user should be removed as an editor of this file.
+* The Wordsmith kicks that user out by ending their connection.
+* The Wordsmith forwards that message to the FileManager, which updates the permissions dictionary and writes the changes to disk immediately.
+
+In the case of ADD_USER from client:
+* Same as above, but less kicking.
+
+The client side classes are a lot simpler - it consists of two threads - the main thread and a listener thread. The main thread does all that's needed, the listener thread is started once the mainloop is started and is just responsible for displaying the updates that come from the server.
 
 ![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
 ## Testing strategy

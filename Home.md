@@ -95,31 +95,46 @@ The functionality to test by descending priority is as follows:
 ### Testcases
 Unless specified, it is assumed that server has been started and can be reached, that client tries to connect to correct ip:port of server.
 
-1. Client starts application and connects to server. 
+1. Client starts application and connects to server.  
     Expected result: Server filelist is displayed and client can select filename. Client cannot modify text box.
-2. Client enters username and password, new file name and selects new file. Enters 'submit'.
+2. Client enters username and password, new file name and selects new file. Enters 'submit'.  
     Expected result: If no such file existed in the server, the file is created. Owner is set to user, and owner/password are saved. Client sees empty textbox which he can modify. Client has "add/remove editors" button.
-3. Client has file open, click add editors button. Client enters username and password, then submit.
+3. Client has file open, click add editors button. Client enters username and password, then submit.  
     Expected result: Server saves associates entered username and password with filename and saves the info.
-4. Second client connects and selects existing file that first client has open and username/password has been created for second client.
+4. Second client connects and selects existing file that first client has open and username/password has been created for second client.  
     Expected result: Second client receives current file content and can start modifying it.
-5. Two clients connected to file. One enters new symbols on the textbox.
+5. Two clients connected to file. One enters new symbols on the textbox.  
     Expected result: Added symbols are shown on other client screen in correct place. The line that symbols are being added is shown with different background, indicating that it's locked. Lock is removed after few seconds (this applies to all cases)
-6. Two clients connected to file. One enters new line to textbox.
+6. Two clients connected to file. One enters new line to textbox.  
     Expected result: Other client sees the newline on correct place, both new and old line are shown locked.
-7. Two clients connected to file. One deletes (backspace and del) a char.
+7. Two clients connected to file. One deletes (backspace and del) a char.  
     Expected result: Other client has also the respective char deleted. Row is shown locked.
-8. Two client connected to file. One deletes/backspace such that two lines are merged.
+8. Two client connected to file. One deletes/backspace such that two lines are merged.  
     Expected result: Lines are properly merged on other client screen. The row is shown locked.
-9. Two clients connected to file. Modifications are done over multiple lines and combinations.
+9. Two clients connected to file. Modifications are done over multiple lines and combinations.  
     Expected result: All modifications are shown properly on other client screen.
-10. Two client connected to file. There's been modification by first client and row is shown locked on second client screen. Second client modifies the locked row.
+10. Two client connected to file. There's been modification by first client and row is shown locked on second client screen. Second client modifies the locked row.  
     Expected result: Second client can modify it and see the modification while row is locked. Once lock is removed, the line is overwritten on second client screen by what first client has.
 11. The locking overwrite works when adding newline on the locked row.
 12. The locking overwrite works when trying to merge locked row.
-13. Client has created a file and added some content to it. Then disconnects. Then stars the client app again. Selects the file he created and enters correct username/password.
+13. Client has created a file and added some content to it. Then disconnects. Then stars the client app again. Selects the file he created and enters correct username/password.  
     Expected result: client sees the content being the same as when he disconnected.
-
+14. Client select existing file and enters not valid username/password.  
+    Expected result: Client cannot get access to file and recieves notification about that.
+15. Client has been added as editor by owner to a file. Owner clicks on the remove button and removes the user. The removed user tries to access the file.  
+    Expected result: Client cannot get access to file and recieves notification about that.
+16. Client closes the application forceably (Ctrl+C).  
+    Expected result: Server should show note about client disconnection and continue serving others. There should be no data loss.
+17. Server closed foreably.  
+    Expected result: All client connections closed and clients get note about server disonnection. There should be no data loss.
+18. Connection lost between server and client. Connection established over internet.  
+    Expected result: Both sides should show notification about lost connection. No dataloss in server.
+19. Connect three clients to same file simultaneously. All are modifying separate part of the file concurrently (well, as concurrently as one person can simulate).  
+    Expected result: all modifications are shown properly.
+20. Connect 20 clients to the same file. One is modifying.  
+    Expected result: All should get the update.
+21. Connect two clients over internet. Do conflicting modifications.  
+    Expected result: Conflicts are resolved correctly.
 
 ## Testing results
 

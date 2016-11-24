@@ -157,6 +157,10 @@ Unless specified, it is assumed that server has been started and can be reached,
 ## Testing results
 Unless otherwise indicated, testcase results were as expected and unremarkable.
 
+12 - The response was not consistent. Sometimes the row was shown correctly on the author side and was getting warped on the other client. Sometimes it was the other way around. Server saved the correct version - lock existed properly. Error turned out to be missing lock timer and was fixed.
+
+
+
 ## Reflection
 ### What was hard?
 Getting started. A week or two before the deadline, we were doing the lab assignments thinking we should complete those beforehand. We then figured it would be more practical to just get started with the homework and learn as we go and that was definitely the right call. Starting earlier would have been the dream, but that can be said for almost anything. Realizing earlier that we should just focus on the homework first instead of the lab assignments would have given us some extra progress. However it should be noted that we are not students for whom the contents of the assignments are completely foreign - surely there are students who would benefit greatly from doing the labs beforehand. For us, the benefit would mostly have been in the design patterns we could have utilized if we did the labs. 

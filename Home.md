@@ -60,7 +60,11 @@ This is written from the view of the client.
 In terms of UI we went for as simple of a UI as we could. We were considering adding different lock backgrounds for different users (which could be done fairly easily), but sadly we ran out of time. We kept in mind that during the initial homework announcement it was said that just plain-ascii-as-simple-as-possible kind of solution would be fine.
 ![UI mockup](http://kodu.ut.ee/~raulmreb/UI.png)
 ## Code design
-Here our main components are Clienthandler, Wordsmith and Filemanager. The server itself does very little - it just spins up the different threads.   
+We did not follow any frameworks, most of the code came out of trying things out and then finding that the result wasn't *too* horrible. In the end things did get perhaps slightly out of hand - we feel like the FileManager and Server classes could be united.   
+
+![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
+
+Our main components are Clienthandler, Wordsmith and FileManager. The server itself does very little - it just spins up the different threads.   
 The Filemanager is a singleton which manages the loading and storing of text files in addition to handling the permissions of each file. The Filemanager spins up a Wordsmith for each file.   
 The Wordsmith contains the file's contents in memory and is mainly responsible for managing the changes that the clients make. The Wordsmith keeps a list of all Clienthandlers which are connected to that particular file. Whenever a change is made, the Wordsmith is the place where it is first handled and then propagated.   
 A LineLockHolder is a thread, which sleeps for a fixed amount of time until it releases the lock of a given line. Once it releases it, it also notifies all those who are subscribed to that file of its release. It can be poked to extend the time it sleeps (in case someone continually changes a line).  
@@ -92,7 +96,7 @@ In the case of ADD_USER from client:
 
 The client side classes are a lot simpler - it consists of two threads - the main thread and a listener thread. The main thread does all that's needed, the listener thread is started once the mainloop is started and is just responsible for displaying the updates that come from the server.
 
-![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
+
 ## Testing strategy
 Since the development time and testing time both are limited, the main goal of the testing is to validate that desired functionality works on most of the time. This means that we don't plan to test all edge cases. Also, the main focus will be on system testing by simulating real users. We don't plan any unit tests. Also, testing assumes that basic things work atleast generally - no testcase for "server starts".
 

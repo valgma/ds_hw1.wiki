@@ -154,7 +154,7 @@ Unless specified, it is assumed that server has been started and can be reached,
     Expected result: Conflicts are resolved correctly.
 
 ## Testing results
-
+Unless otherwise indicated, testcase results were as expected and unremarkable.
 
 ## Reflection
 ### What was hard?

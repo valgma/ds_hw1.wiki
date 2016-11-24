@@ -65,7 +65,19 @@ The Filemanager is a singleton which manages the loading and storing of text fil
 The Wordsmith contains the file's contents in memory and is mainly responsible for managing the changes that the clients make. The Wordsmith keeps a list of all Clienthandlers which are connected to that particular file. Whenever a change is made, the Wordsmith is the place where it is first handled and then propagated.   
 A LineLockHolder is a thread, which sleeps for a fixed amount of time until it releases the lock of a given line. Once it releases it, it also notifies all those who are subscribed to that file of its release. It can be poked to extend the time it sleeps (in case someone continually changes a line).  
 A ClientHandler is a thread that manages the interaction between the client and the server - it handles the initialization of the session and it receives updates from the client.  
- 
+
+The general flow from the server side is as follows:
+* The server is created, and FileManager is created.
+* The server initializes the socket, starts to listen.
+* The client connects, a ClientHandler is made to interact with it. The server goes back to listening.
+* The ClientHandler retrieves the list of files from the FileManager and sends it to the client.
+* The ClientHandler waits for a response and parses it, retrieving the user-specified filename, username and password.
+* The ClientHandler asks the FileManager for the Wordsmith which corresponds to that filename.
+* If the file or Wordsmith already exist, the FileManager checks if the client has permissions for it, and if it does, it returns the Wordsmith. If a file by that name does not exist, it is created, and the wordsmith is given to the client along with ownership permissions.
+* The ClientHandler sends the permissions bit to the client.
+* If the client was not authorized, the ClientHandler closes the connection. 
+* If the client was authorized, it will request the contents of the file. The ClientHandler will retrieve the file contents from the Wordsmith and send it to the client. Then the ClientHandler thread falls into a listening/serving loop.
+
 
 ![Class model](http://kodu.ut.ee/~raulmreb/DSHW1.png)
 ## Testing strategy

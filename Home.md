@@ -149,7 +149,7 @@ Unless specified, it is assumed that server has been started and can be reached,
     Expected result: Both sides should show notification about lost connection. No dataloss in server.
 19. Connect three clients to same file simultaneously. All are modifying separate part of the file concurrently (well, as concurrently as one person can simulate).  
     Expected result: all modifications are shown properly.
-20. Connect 20 clients to the same file. One is modifying.  
+20. Connect 6 clients to the same file. One is modifying.  
     Expected result: All should get the update.
 21. Connect two clients over internet. Do conflicting modifications.  
     Expected result: Conflicts are resolved correctly.
@@ -157,8 +157,11 @@ Unless specified, it is assumed that server has been started and can be reached,
 ## Testing results
 Unless otherwise indicated, testcase results were as expected and unremarkable.
 
-12 - The response was not consistent. Sometimes the row was shown correctly on the author side and was getting warped on the other client. Sometimes it was the other way around. Server saved the correct version - lock existed properly. Error turned out to be missing lock timer and was fixed.
-
+12 - The response was not consistent. Sometimes the row was shown correctly on the author side and was getting warped on the other client. Sometimes it was the other way around. Server saved the correct version - lock existed properly. Error turned out to be missing lock timer and was fixed.  
+18 - Since TCP timeout is very long, nothing really happens when connection is lost. Neither side gets notification. Changes during the disconnection time are lost. After connection resumes, the client can continue modifying the file.  
+19 - As much as I managed to simulate concurrent insertion, the result was ok.  
+20 - Updating was working nicely.
+21 - Couldn't perform the test 
 
 
 ## Reflection

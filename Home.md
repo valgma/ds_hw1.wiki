@@ -111,4 +111,23 @@ Unless specified, it is assumed that server has been started and can be reached,
 
 ## Testing results
 
+
 ## Reflection
+### What was hard?
+Getting started. A week or two before the deadline, we were doing the lab assignments thinking we should complete those beforehand. We then figured it would be more practical to just get started with the homework and learn as we go and that was definitely the right call. Starting earlier would have been the dream, but that can be said for almost anything. Realizing earlier that we should just focus on the homework first instead of the lab assignments would have given us some extra progress. However it should be noted that we are not students for whom the contents of the assignments are completely foreign - surely there are students who would benefit greatly from doing the labs beforehand. For us, the benefit would mostly have been in the design patterns we could have utilized if we did the labs. 
+### What was confusing?
+Python. One of our team members has a strong dislike for python, and in general all of us miss dealing with a statically typed, compiled language. It is frustrating to run into errors caused by typoes halfway into runtime, or have to launch the application every time to check if there is any type mismatch you accidentally made. Or having to test different code paths to make sure every line of code is ran at least once.. These problems can all be avoided by using a statically typed and compiled language and having that knowledge in the back of your mind while you run into them is frustrating.
+
+In terms of more concurrency-related things, some of us kept forgetting that threads and objects are not the same thing - while you may extend the thread class, when you call one of its methods with another thread, it will not be the thread which the object is linked to. 
+
+In many cases we had doubts on what is the best way to proceed - do we create a single queue where everyone puts their inputs and the server processes them one at a time? Do we lock lines? Eventually we decided to just try things out and see how they work and then decide, and (perhaps luckily) we landed on something that works right away.
+
+Additionally writing the documentation was very confusing since it gives such a large amount of points and we're unsure what exactly is expected of us or how detailed of a report is needed - for instance since we started late and didn't follow the flow of the task given in the assignment, should we go and create models for a program we've already made as if we're in the designing phase? Are some of the models required for our benefit or yours - are they to help us code or to help you understand the code. If it's to help us code, then perhaps it is fine if we omit them since the program is done anyway. If they're for you to help understand what we've done, then if we manage to explain our solution in other ways, is it still vital that we've drawn up that specific model? These are all questions which are fairly confusing for me. Hopefully we have been able to explain how our solution works to you and if we missed some models, that we wouldn't lose points over that.
+
+### What was easy?  
+
+The programming! Programming is fun, even if you do it in python, so actually writing the program was easy and relatively smooth.
+
+### What would you do differently if you had the chance to do it again?
+
+Start earlier, but that's a given. Do the labs if possible - mostly because the code did end up having some unnecessary complexity on the server side of things, so we want to see if we could make things cleaner by following some design pattern. I would also ask beforehand about the importance/detail of the models in documentation.

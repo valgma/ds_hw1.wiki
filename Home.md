@@ -94,6 +94,7 @@ In the case of REM_USER from client:
 In the case of ADD_USER from client:
 * Same as above, but less kicking.
 
+![Client class model](http://kodu.ut.ee/~raulmreb/DSHW1_Client.png)
 The client side classes are a lot simpler - it consists of two threads - the main thread and a listener thread. The main thread does all that's needed, the listener thread is started once the mainloop is started and is just responsible for displaying the updates that come from the server.
 
 
